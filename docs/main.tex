@@ -1,0 +1,59 @@
+\documentclass[onecolumn,11pt]{paperit}
+
+% Margini 2 cm
+\usepackage[a4paper,margin=2cm]{geometry}
+
+% Font sans-serif metricamente identico a Calibri
+\usepackage[sfdefault]{carlito}
+\renewcommand{\familydefault}{\sfdefault}
+
+% Paragrafi e interlinea
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{0pt}
+\linespread{1}
+
+% Didascalie in corsivo
+\captionsetup{font=it,labelfont=it}
+
+% Riferimenti personalizzati (una sola copia)
+\crefname{figure}{Fig.}{Figg.}   \Crefname{figure}{Fig.}{Figg.}
+\crefname{table}{Tab.}{Tabb.}    \Crefname{table}{Tab.}{Tabb.}
+\crefname{equation}{Eq.}{Eqq.}   \Crefname{equation}{Eq.}{Eqq.}
+
+\begin{document}
+
+\title{Misura di resistenze elettriche}
+
+\author{Andrea Barbieri}
+\email{andrea.barbieri34@studio.unibo.it}
+\author{Ivan Caporale}
+\email{ivan.caporale@studio.unibo.it}
+\author{Aurora Giardino}
+\email{aurora.giardino@studio.unibo.it}
+\affiliation{Dipartimento di Fisica e Astronomia, Università di Bologna}
+
+\date{10/12/2026}
+
+\begin{abstract}
+	Questo è il nostro abstract.
+\end{abstract}
+
+\maketitle
+\clearpage % Pagina 1: solo titolo, autori, data e abstract
+
+\section*{Introduzione}
+\input{introduzione.tex}
+
+\section{Apparato sperimentale}
+\input{apparato.tex}
+
+\section{Svolgimento}
+\input{svolgimento.tex}
+
+\section{Risultati e discussione}
+\input{risultati.tex}
+
+\section*{Conclusione}
+\input{conclusione.tex}
+
+\end{document}
