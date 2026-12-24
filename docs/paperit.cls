@@ -88,13 +88,28 @@
 }
 
 %% ---------------------------------------------------------------
-%% physics  — \qty viene ridefinito qui; lo sovrascrivo dopo
+%% physics — opzionale: non tutte le installazioni TeX includono physics.sty
 %% ---------------------------------------------------------------
-\RequirePackage{physics}
-
-%% AtBeginDocument: ripristina \qty di siunitx
-\AtBeginDocument{%
-  \RenewCommandCopy\qty\SI
+\IfFileExists{physics.sty}{%
+  \RequirePackage{physics}%
+  %% AtBeginDocument: ripristina \qty di siunitx
+  \AtBeginDocument{\RenewCommandCopy\qty\SI}%
+}{%
+  \ClassWarningNoLine{paperit}{physics.sty non trovato; uso notazione matematica di base}%
+  \NewDocumentCommand{\dv}{o m g}{%
+    \IfNoValueTF{#3}%
+      {\frac{\mathrm{d}}{\mathrm{d}#2}}%
+      {\IfNoValueTF{#1}{\frac{\mathrm{d}#2}{\mathrm{d}#3}}{\frac{\mathrm{d}^{#1}#2}{\mathrm{d}#3^{#1}}}}%
+  }
+  \NewDocumentCommand{\pdv}{o m g}{%
+    \IfNoValueTF{#3}%
+      {\frac{\partial}{\partial #2}}%
+      {\IfNoValueTF{#1}{\frac{\partial #2}{\partial #3}}{\frac{\partial^{#1}#2}{\partial #3^{#1}}}}%
+  }
+  \NewDocumentCommand{\vb}{m}{\boldsymbol{#1}}
+  \NewDocumentCommand{\ket}{m}{\lvert #1\rangle}
+  \NewDocumentCommand{\bra}{m}{\langle #1\rvert}
+  \NewDocumentCommand{\braket}{m m}{\langle #1\mid #2\rangle}
 }
 
 %% ---------------------------------------------------------------

@@ -35,7 +35,49 @@
 \date{10/12/2026}
 
 \begin{abstract}
-	Questo è il nostro abstract.
+	In quest'articolo viene presentata l'esperienza di laboratorio tramite cui sono state misurate
+	tre distinte resistenze elettriche tramite tre metodi differenti: misura diretta con multimetro
+	digitale (DMM), misurazione mediante ponte di Wheatstone e utilizzo di modelli di regressione
+	lineare della curva caratteristica corrente-tensione, determinata dalla legge di Ohm.
+
+	Per la prima resistenza, $R_a$, sono stati misurati i seguenti valori:
+	\begin{itemize}
+		\item tramite DMM: $\boxed{\SI{ \pm }{\ohm}}$;
+		\item tramite ponte di Wheatstone: $\boxed{\SI{ \pm }{\ohm}}$;
+		\item tramite fit lineare: $\boxed{\SI{ \pm }{\ohm}}$.
+	\end{itemize}
+
+	Analogamente per la seconda resistenza, $R_b$, sono state ottenute le seguenti misure:
+	\begin{itemize}
+		\item tramite DMM: $\boxed{\SI{ \pm }{\ohm}}$;
+		\item tramite ponte di Wheatstone: $\boxed{\SI{ \pm }{\ohm}}$;
+		\item tramite fit lineare: $\boxed{\SI{ \pm }{\ohm}}$.
+	\end{itemize}
+
+	Infine, per la terza resistenza, $R_c$, sono state ricavate le misurazioni:
+	\begin{itemize}
+		\item tramite DMM: $\boxed{\SI{ \pm }{\ohm}}$;
+		\item tramite ponte di Wheatstone: $\boxed{\SI{ \pm }{\ohm}}$;
+		\item tramite fit lineare: $\boxed{\SI{ \pm }{\ohm}}$.
+	\end{itemize}
+
+	Le misure ottenute grazie ai tre diversi metodi sono coerenti tra loro entro le
+	massime incertezze. Viene, inoltre, evidenziato come una scelta non adeguata delle portate
+	di tensione nel ponte di Wheatstone comprometta la precisisone della misura,
+	inducendo alla saturazione del segnale.
+
+	Infine, è stata analizzata la curva caratteristica corrente-tensione per una
+	lampadina alogena $G4$, dalla quale è stata evinta una marcata deviazione dalla
+	linearità ohmica, dovuta all'effetto Joule. Questa curva è ben descritta da un modello
+	a legge di potenza del tipo:
+	$$
+		I(V) = a \cdot V^b
+	$$
+	Dal fit sono stati ottenuti i seguenti valori ottimali per i due parametri:
+	\begin{itemize}
+		\item $\boxed{a = (\pm)}$;
+		\item $\boxed{b = (\pm)}$.
+	\end{itemize}
 \end{abstract}
 
 \maketitle
