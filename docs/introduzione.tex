@@ -1,0 +1,94 @@
+Lo scopo dell'esperienza di laboratorio, di seguito esposta, è stato determinare
+il valore delle resistenze di tre resistori distinti attraverso tre differenti
+metodologie sperimentali: misura diretta mediante multimetro digitale (DMM),
+ponte di Wheatstone e regressione lineare della curva caratteristica corrente-tensione
+(legge di Ohm). Inoltre, è stata analizzata la curva caratteristica corrente-tensione per una
+lampadina alogena $G4$. Vengono qui presentati brevemente i modelli teorici che descrivono i fenomeni
+osservati durante il laboratorio. 
+
+Dal punto di vista fisico, la resistenza elettrica $R$ di un filo conduttore è definita
+dal rapporto tra la differenza di potenziale $\Delta V$ applicata ai suoi capi e l'intensità
+di corrente $I$ che lo attraversa:
+\begin{equation}
+    R = \frac{\Delta V}{I}.
+    \label{eq:ohm}
+\end{equation}
+
+\subsection*{Resistenza di un conduttore}
+
+Dal punto di vista fisico, come descritto in \cite{mazzoldi2021fisica}, la resistenza elettrica $R$ è definita a partire dalla seconda legge di Ohm
+della conduttività elettrica, la quale stabilisce la seguente relazione tra la densità di
+corrente $\vec{j}$ e il campo elettrico $\vec{E}$ in un conduttore a sezione costante sottoposto 
+ad una differenza di potenziale in regime stazionario:
+\begin{equation}
+    \vec{E} = \rho \vec{j}
+    \label{eq:conduttivitàelettrica}
+\end{equation}
+dove $\rho$ è la resistività del conduttore. Considerando i moduli $E$ e $j$  da \ref{eq:conduttivitàelettrica}
+si ottiene:
+\begin{equation}
+    E = \rho j = \frac{\rho}{\Sigma} i
+\end{equation}
+dove $\Sigma$ è la superficie della sezione trasversale del conduttore. Utilizzando la definizione di potenziale,
+si ricava:
+\begin{equation}
+    V = V_A - V_B = \int_{A}^{B} \vec{E} \cdot d\vec{s} = Eh
+\end{equation}
+dove $A$ e $B$ sono gli estremi del conduttore e $h$ la sua lunghezza. In definitiva, si può scrivere:
+\begin{equation}
+    V = \frac{\rho \; h}{\Sigma} \; i
+\end{equation}
+Chiamando resistenza del conduttore in esame la grandezza: 
+\begin{equation}
+    R = \frac{h}{\Sigma} \; \rho
+\end{equation}
+si ottiene che la resistenza di un conduttore è definita dal rapporto
+tra la differenza di potenziale $\Delta V$ applicata ai suoi capi e l'intensità di corrente
+$I$ che lo attraversa:
+\begin{equation}
+    R = \frac{\Delta V}{I}.
+    \label{eq:ohm}
+\end{equation}
+
+Per un conduttore ohmico mantenuto a temperatura costante, la prima legge di Ohm (Eq.~\ref{eq:ohm})
+stabilisce che $R$ è costante: pertanto, la curva caratteristica $I(\Delta V)$ risulta lineare e passante per l'origine.
+Nella maggior parte dei metalli, tuttavia, il passaggio di corrente dissipa potenza per effetto Joule
+($P = \Delta V \cdot I = R \; I^2$), provocando un aumento di temperatura $T$ che incrementa l'agitazione
+termica del reticolo cristallino. Di conseguenza, la resistività $\rho$ (e dunque la resistenza) cresce
+approssimativamente in modo lineare con la temperatura secondo la relazione:
+\begin{equation}
+    \rho(T) = \rho_0 \big[1 + \alpha (T - T_0)\big],
+    \label{eq:resistivita_T}
+\end{equation}
+dove $R_0$ è la resistenza alla temperatura di riferimento $T_0$ e $\alpha$ è il coefficiente termico
+di resistività del materiale (nei metalli $\alpha > 0$).
+
+\subsection*{Curva caratteristica corrente-tensione di una lampadina alogena}
+
+Per una lampadina alogena con filamento in tungsteno, l'innalzamento di temperatura dovuto all'effetto Joule determina una marcata
+deviazione dalla legge di Ohm. In condizioni stazionarie, la potenza elettrica assorbita $P_J = V I$ deve bilanciare la potenza termica
+dissipata verso l'ambiente.
+
+Nel regime di incandescenza ($T \gg T_0$), il meccanismo di dissipazione dominante è l'irraggiamento elettromagnetico, descritto dalla
+legge di Stefan-Boltzmann:
+\begin{equation}
+	P_{\text{diss}} = \varepsilon \sigma A \left(T^4 - T_0^4\right) \approx \varepsilon \sigma A T^4 \implies V I \propto T^4,
+	\label{eq:stefan_boltzmann}
+\end{equation}
+da cui si ricava $T \propto (V I)^{1/4}$.
+
+Parallelamente, poiché per il tungsteno il coefficiente termico di resistività è $\alpha = \num{4.55e-3}\ \si{\per\kelvin}$, 
+per $T \gg T_0$ (dove $\alpha T \gg 1$) la resistenza varia in prima approssimazione linearmente con la temperatura assoluta, 
+$R(T) \approx R_0 [1 + \alpha(T - T_0)] \propto T$. Dalla definizione $I = V / R(T)$ segue allora:
+\begin{equation}
+	I \propto \frac{V}{T} \propto \frac{V}{(V I)^{1/4}} \implies I^{5/4} \propto V^{3/4}.
+	\label{eq:derivazione_potenza}
+\end{equation}
+Elevando entrambi i membri alla potenza $4/5$, si giustifica teoricamente l'utilizzo di un modello di fit a legge di potenza:
+\begin{equation}
+	I(V) = a \cdot V^b,
+	\label{eq:power_law}
+\end{equation}
+con esponente teorico ideale $b = 3/5 = 0.60$. In realtà, per il tungsteno ad alte temperature la dipendenza $R(T)$ è leggermente
+più ripida della linearità ($R \propto T^\gamma$ con $\gamma \approx 1.2$), il che sposta l'esponente atteso a
+$b = (4-\gamma)/(4+\gamma) \approx 0.54$.
