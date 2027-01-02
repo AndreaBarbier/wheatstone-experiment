@@ -130,7 +130,7 @@ misurazione di resistenze di basso valore.
 Come esposto in \cite{mazzoldi2021fisica}, il ponte di Wheatstone (\figref{fig:ponte-wheatstone}) è un circuito
 adatto alla misura precisa della resistenza di un conduttore per confronto con resistenze note. 
 Il ponte è formato da due partitori di tensione collegati in parallelo
-tra i nodi $A$ e $D$. Il primo ramo contiene la resistenza nota $R_2$
+tra i nodi $A$ e $D$. Il primo ramo contiene in serie la resistenza nota $R_2$
 e quella incognita $R_x$, il secondo la resistenza nota $R_1$ e quella
 regolabile $R_3$ del potenziometro. Si indicano con $B$ e $C$ i nodi
 intermedi dei due rami.
@@ -138,7 +138,7 @@ intermedi dei due rami.
 \input{figure/ponte-wheatstone}
 
 Per una tensione di alimentazione $V_s = V_A - V_D$, dalle leggi di
-Kirchhoff si ricavano i potenziali dei due nodi
+Kirchhoff si ricavano i potenziali dei due nodi:
 \begin{equation}
     \begin{cases}
         V_B = V_D + \dfrac{R_x}{R_2+R_x}V_s, \\[8pt]
@@ -155,16 +155,16 @@ La tensione misurata tra i nodi $B$ e $C$ è quindi
     \right).
     \label{eq:tensione_wheatstone}
 \end{equation}
-Quando $B$ e $C$ sono allo stesso potenziale, si dice che il ponte è in equilibrio.
+Quando i nodi $B$ e $C$ hanno lo stesso potenziale, si dice che il ponte è in equilibrio.
 Ponendo $V_{BC}=0$ nell'Eq.~\eqref{eq:tensione_wheatstone} per $V_s\neq 0$,
-si ottiene
+si ottiene:
 \begin{equation}
     \frac{R_1}{R_2} = \frac{R_3}{R_x}
     \quad \Longrightarrow \quad
     R_x = R_3\frac{R_2}{R_1}.
     \label{eq:equilibrio_wheatstone}
 \end{equation}
-Se $R_1=R_2$, in condizioni di equilibrio la resistenza del potenziometro coincide
+si nota immediatamente che se $R_1=R_2$, in condizioni di equilibrio la resistenza del potenziometro coincide
 con quella incognita. Scegliendo invece $R_2/R_1>1$ si possono misurare
 anche resistenze superiori al valore massimo del potenziometro.
 
@@ -172,7 +172,7 @@ La tensione di alimentazione non compare nell'espressione di $R_x$,
 ma influisce sulla sensibilità del ponte. A parità di variazione di
 $R_x$, infatti, una tensione di alimentazione maggiore produce una
 variazione più ampia di $V_{BC}$. Tenendo fisse $V_s$ e le altre
-resistenze, si definisce la sensibilità del ponte come
+resistenze, si definisce la sensibilità del ponte come:
 \begin{equation}
     S = \frac{\partial V_{BC}}{\partial R_x}
     = V_s\frac{R_2}{(R_x+R_2)^2}.
@@ -188,9 +188,9 @@ dell'Eq.~\eqref{eq:tensione_wheatstone} rispetto a $R_3$ dà
     \label{eq:fit_wheatstone}
 \end{equation}
 dove $a$ è la pendenza della retta e $b$ è il valore di $R_3$ che
-porta il ponte all'equilibrio. Dai due parametri del fit
+porta il ponte all'equilibrio. Dai due parametri ottenti tramite fit lineare,
 si ricavano la resistenza incognita e il modulo della sensibilità
-all'equilibrio,
+all'equilibrio:
 \begin{equation}
     R_x = b\frac{R_2}{R_1},
     \qquad
