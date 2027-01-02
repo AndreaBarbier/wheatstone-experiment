@@ -14,9 +14,9 @@ corrente $\vec{j}$ e il campo elettrico $\vec{E}$ in un conduttore a sezione cos
 ad una differenza di potenziale in regime stazionario:
 \begin{equation}
     \vec{E} = \rho \vec{j}
-    \label{eq:conduttivitàelettrica}
+    \label{eq:conduttivitaelettrica}
 \end{equation}
-dove $\rho$ è la resistività del conduttore. Considerando i moduli $E$ e $j$  da \ref{eq:conduttivitàelettrica}
+dove $\rho$ è la resistività del conduttore. Considerando i moduli $E$ e $j$  da \ref{eq:conduttivitaelettrica}
 si ottiene:
 \begin{equation}
     E = \rho j = \frac{\rho}{\Sigma} i
@@ -33,6 +33,7 @@ dove $A$ e $B$ sono gli estremi del conduttore e $h$ la sua lunghezza. In defini
 Chiamando resistenza del conduttore in esame la grandezza: 
 \begin{equation}
     R = \frac{h}{\Sigma} \; \rho
+    \label{eq:defresistenza}
 \end{equation}
 si ottiene che la resistenza di un conduttore è definita dal rapporto
 tra la differenza di potenziale $\Delta V$ applicata ai suoi capi e l'intensità di corrente
@@ -49,11 +50,33 @@ Nella maggior parte dei metalli, tuttavia, il passaggio di corrente dissipa pote
 termica del reticolo cristallino. Di conseguenza, la resistività $\rho$ (e dunque la resistenza) cresce
 approssimativamente in modo lineare con la temperatura secondo la relazione:
 \begin{equation}
-    \rho(T) = \rho_0 \big[1 + \alpha (T - T_0)\big],
+    \rho(T) = \rho_0 \big[1 + \alpha (T - T_0)\big]
     \label{eq:resistivita_T}
 \end{equation}
-dove $R_0$ è la resistenza alla temperatura di riferimento $T_0$ e $\alpha$ è il coefficiente termico
-di resistività del materiale (nei metalli $\alpha > 0$).
+dove $\rho_0$ è la resistività alla temperatura di riferimento $T_0$ e $\alpha$ è il coefficiente termico
+di resistività del materiale (nei metalli $\alpha > 0$). Si ricorda che il coefficiente termico di resistività 
+di un materiale è definito:
+\begin{equation}
+    \alpha = \frac{1}{\rho} \, \frac{\mathrm{d}\rho}{\mathrm{d}T}
+    \label{eq:defcoefftermicodiresistivita}
+\end{equation}
+ove $T$ indica la temperatura misurta in Kelvin; mentre il coefficiente di dilatazione termica lineare  è definito:
+\begin{equation}
+    \lambda = \frac{1}{L} \; \big( \frac{\partial L}{\partial T} \big)_P
+    \label{eq:defcoeffdilatazionetermica}
+\end{equation}
+ove $L$ indica una lunghezza e la derivata misura la variazione della lunghezza al variare della temperatura $T$,
+mantenendo la pressione $P$ costante. Nel caso in cui $\lambda \ll \alpha$, tenendo a mente la definzione di resistenza
+riportata in \ref{eq:defresistenza}, è ragionevole applicare la seguente approssimazione all'equazione \ref{eq:resistivita_T}:
+\begin{equation}
+    \rho(T) \, \frac{h}{\Sigma} = \rho_0 \, \frac{h}{\Sigma} \; \big[1 + \alpha (T - T_0)\big] \implies R(T) = R_0 \big[1 + \alpha (T - T_0)\big]
+    \label{eq:approssimazionelambdaminoredialpha}
+\end{equation}
+da cui, invertendo la relazione, si ottiene la seguente equazione per determinare la temperatura a partire dalla resistenza, la quale è, 
+a sua volta, una funzione della differenza di potenziale:
+\begin{equation}
+    T = T_0 + \frac{1}{\alpha}\left(\frac{R(V)}{R_0} - 1\right)
+\end{equation}
 
 \subsection*{Curva caratteristica corrente-tensione di una lampadina alogena}
 
@@ -61,17 +84,24 @@ Per una lampadina alogena con filamento in tungsteno, l'innalzamento di temperat
 deviazione dalla legge di Ohm. In condizioni stazionarie, la potenza elettrica assorbita $P_J = V I$ deve bilanciare la potenza termica
 dissipata verso l'ambiente.
 
-Nel regime di incandescenza ($T \gg T_0$), il meccanismo di dissipazione dominante è l'irraggiamento elettromagnetico, descritto dalla
-legge di Stefan-Boltzmann:
+Come descritto in \cite{leff1990illuminating}, nel regime di incandescenza ($T \gg T_0$), il meccanismo di dissipazione dominante è 
+l'irraggiamento elettromagnetico, descritto dalla legge di Stefan-Boltzmann:
 \begin{equation}
-	P_{\text{diss}} = \varepsilon \sigma A \left(T^4 - T_0^4\right) \approx \varepsilon \sigma A T^4 \implies V I \propto T^4,
+	P_{\text{diss}} = \varepsilon \sigma A \left(T^4 - T_0^4\right)
 	\label{eq:stefan_boltzmann}
 \end{equation}
-da cui si ricava $T \propto (V I)^{1/4}$.
+la quale nel regime di incandescenza può essere approssimata a:
+\begin{equation}
+    P_{\text{diss}} = \varepsilon \sigma A T^4 \implies V I \propto T^4 \implies T \propto (V I)^{1/4}
+\end{equation}
 
-Parallelamente, poiché per il tungsteno il coefficiente termico di resistività è $\alpha = \num{4.55e-3}\ \si{\per\kelvin}$, 
-per $T \gg T_0$ (dove $\alpha T \gg 1$) la resistenza varia in prima approssimazione linearmente con la temperatura assoluta, 
-$R(T) \approx R_0 [1 + \alpha(T - T_0)] \propto T$. Dalla definizione $I = V / R(T)$ segue allora:
+Parallelamente, poiché per il tungsteno (W), come indicato in \cite{lide1995crc}, il coefficiente termico di resistività è
+$\alpha_{\text{W}} = \num{4.55e-3}\ \si{\per\kelvin}$ e il coefficiente di dilatazione termica lineare è
+$\lambda_{\text{W}} = \num{4.5e-6}\ \si{\per\kelvin}$, si nota immeditamente che $\lambda_{\text{W}}$ è di tre 
+ordini di grnadezza inferiore di $\alpha_{\text{W}}$, il che consente di utiizzare l'approssimazione nel caso di
+$\lambda \ll \alpha$ presentata in \ref{eq:approssimazionelambdaminoredialpha}. Pertanto, per $T \gg T_0$ (dove $\alpha T \gg 1$)
+la resistenza varia in prima approssimazione linearmente con la temperatura assoluta, 
+$R(T) \approx R_0 [1 + \alpha(T - T_0)] \propto T$. Dalla legge di ohm, riportata in \ref{eq:ohm}, segue allora:
 \begin{equation}
 	I \propto \frac{V}{T} \propto \frac{V}{(V I)^{1/4}} \implies I^{5/4} \propto V^{3/4}.
 	\label{eq:derivazione_potenza}
@@ -81,6 +111,89 @@ Elevando entrambi i membri alla potenza $4/5$, si giustifica teoricamente l'util
 	I(V) = a \cdot V^b,
 	\label{eq:power_law}
 \end{equation}
-con esponente teorico ideale $b = 3/5 = 0.60$. In realtà, per il tungsteno ad alte temperature la dipendenza $R(T)$ è leggermente
-più ripida della linearità ($R \propto T^\gamma$ con $\gamma \approx 1.2$), il che sposta l'esponente atteso a
-$b = (4-\gamma)/(4+\gamma) \approx 0.54$.
+con esponente teorico ideale $b = 3/5 = 0.60$. In realtà, come indicato in \cite{leff1990illuminating}, per il tungsteno
+ad alte temperature la dipendenza $R(T)$ è leggermente più ripida della linearità ($R \propto T^\gamma$ con $\gamma \approx 1.2$), 
+il che sposta l'esponente atteso a $b = (4-\gamma)/(4+\gamma) \approx 0.54$.
+
+\subsection*{Misura diretta con multimetro digitale (DMM)}
+
+Il multimetro digitale (DMM) in configurazione ohmetro a due fili determina la resistenza elettrica di
+un bipolo in modo diretto: come indicato nelle specifiche dello strumento \cite{ni_elvis_ii_specs}, lo strumento genera internamente una piccola corrente di prova nota $I_{\text{test}}$,
+misura la differenza di potenziale $\Delta V$ ai capi del componente e calcola la resistenza mediante la legge di Ohm, $R = \Delta V / I_{\text{test}}$.
+Perché la misura sia corretta, il resistore deve essere elettricamente isolato da altre sorgenti o percorsi in parallelo. 
+Poiché la corrente di prova attraversa gli stessi cavi e contatti impiegati per la lettura di tensione, il valore misurato include
+in serie le resistenze parassite ($R_{\text{mis}} = R_x + R_{\text{cavi}}$), il cui effetto può diventare apprezzabile nella 
+misurazione di resistenze di basso valore.
+
+\subsection*{Il ponte di Wheatstone}
+
+Come esposto in \cite{mazzoldi2021fisica}, il ponte di Wheatstone (\figref{fig:ponte-wheatstone}) è un circuito
+adatto alla misura precisa della resistenza di un conduttore per confronto con resistenze note. 
+Il ponte è formato da due partitori di tensione collegati in parallelo
+tra i nodi $A$ e $D$. Il primo ramo contiene la resistenza nota $R_2$
+e quella incognita $R_x$, il secondo la resistenza nota $R_1$ e quella
+regolabile $R_3$ del potenziometro. Si indicano con $B$ e $C$ i nodi
+intermedi dei due rami.
+
+\input{figure/ponte-wheatstone}
+
+Per una tensione di alimentazione $V_s = V_A - V_D$, dalle leggi di
+Kirchhoff si ricavano i potenziali dei due nodi
+\begin{equation}
+    \begin{cases}
+        V_B = V_D + \dfrac{R_x}{R_2+R_x}V_s, \\[8pt]
+        V_C = V_D + \dfrac{R_3}{R_1+R_3}V_s.
+    \end{cases}
+    \label{eq:potenziali_ponte}
+\end{equation}
+La tensione misurata tra i nodi $B$ e $C$ è quindi
+\begin{equation}
+    V_{BC} = V_B-V_C =
+    V_s \left(
+    \frac{R_x}{R_x+R_2}
+    - \frac{R_3}{R_1+R_3}
+    \right).
+    \label{eq:tensione_wheatstone}
+\end{equation}
+Quando $B$ e $C$ sono allo stesso potenziale, si dice che il ponte è in equilibrio.
+Ponendo $V_{BC}=0$ nell'Eq.~\eqref{eq:tensione_wheatstone} per $V_s\neq 0$,
+si ottiene
+\begin{equation}
+    \frac{R_1}{R_2} = \frac{R_3}{R_x}
+    \quad \Longrightarrow \quad
+    R_x = R_3\frac{R_2}{R_1}.
+    \label{eq:equilibrio_wheatstone}
+\end{equation}
+Se $R_1=R_2$, in condizioni di equilibrio la resistenza del potenziometro coincide
+con quella incognita. Scegliendo invece $R_2/R_1>1$ si possono misurare
+anche resistenze superiori al valore massimo del potenziometro.
+
+La tensione di alimentazione non compare nell'espressione di $R_x$,
+ma influisce sulla sensibilità del ponte. A parità di variazione di
+$R_x$, infatti, una tensione di alimentazione maggiore produce una
+variazione più ampia di $V_{BC}$. Tenendo fisse $V_s$ e le altre
+resistenze, si definisce la sensibilità del ponte come
+\begin{equation}
+    S = \frac{\partial V_{BC}}{\partial R_x}
+    = V_s\frac{R_2}{(R_x+R_2)^2}.
+    \label{eq:sensibilita_teorica}
+\end{equation}
+
+Durante la misura, $R_x$ rimane fissa e si regola $R_3$. Per individuare
+il punto di equilibrio si misurano i valori di $V_{BC}$ in prossimità
+dello zero. In questo intervallo, lo sviluppo di Taylor al primo ordine
+dell'Eq.~\eqref{eq:tensione_wheatstone} rispetto a $R_3$ dà
+\begin{equation}
+    V_{BC}(R_3) \simeq a(R_3-b),
+    \label{eq:fit_wheatstone}
+\end{equation}
+dove $a$ è la pendenza della retta e $b$ è il valore di $R_3$ che
+porta il ponte all'equilibrio. Dai due parametri del fit
+si ricavano la resistenza incognita e il modulo della sensibilità
+all'equilibrio,
+\begin{equation}
+    R_x = b\frac{R_2}{R_1},
+    \qquad
+    |S| = |a|\frac{R_1}{R_2}.
+    \label{eq:parametri_wheatstone}
+\end{equation}
